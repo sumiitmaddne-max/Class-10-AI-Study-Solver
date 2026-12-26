@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC Smart Solver AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1424;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#172b46;text-align:center}
+header h1{color:#65e2cb;margin:0;font-size:24px}
+header p{color:#c5d4e5;font-size:13px}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:#18283e;padding:17px;border-radius:15px;margin-bottom:15px}
+h2{font-size:18px}
+label{display:block;margin:12px 0 7px}
+select,textarea,input{width:100%;padding:12px;border-radius:9px;border:1px solid #425773;background:#0c192b;color:white;font-size:15px}
+textarea{height:110px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#65e2cb;color:#10231f;font-weight:bold;font-size:16px;margin-top:14px}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.subject{background:#263c57;padding:12px;border-radius:10px;text-align:center;font-size:14px}
+#preview{max-width:100%;display:none;margin-top:10px;border-radius:10px}
+#answer{white-space:pre-wrap;line-height:1.7}
+.small{color:#aabbd0;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 SSC Smart Solver AI</h1>
+<p>Class 10 Maharashtra Board</p>
+<p>Learn • Solve • Understand</p>
+</header>
+<main>
+<section class="card">
+<h2>📚 सभी विषय</h2>
+<div class="subjects">
+<div class="subject">मराठी</div>
+<div class="subject">हिंदी</div>
+<div class="subject">English</div>
+<div class="subject">गणित भाग 1</div>
+<div class="subject">गणित भाग 2</div>
+<div class="subject">विज्ञान भाग 1</div>
+<div class="subject">विज्ञान भाग 2</div>
+<div class="subject">इतिहास</div>
+<div class="subject">भूगोल</div>
+</div>
+</section>
+
+<section class="card">
+<h2>✍️ अपना प्रश्न पूछें</h2>
+<label>विषय चुनें</label>
+<select id="subject">
+<option>मराठी</option>
+<option>हिंदी</option>
+<option>English</option>
+<option>गणित भाग 1</option>
+<option>गणित भाग 2</option>
+<option>विज्ञान भाग 1</option>
+<option>विज्ञान भाग 2</option>
+<option>इतिहास</option>
+<option>भूगोल</option>
+</select>
+
+<label>उत्तर की भाषा</label>
+<select id="language">
+<option>हिंदी</option>
+<option>मराठी</option>
+<option>English</option>
+</select>
+
+<label>प्रश्न लिखें</label>
+<textarea id="question" placeholder="यहाँ अपना प्रश्न लिखें..."></textarea>
+
+<label>📷 प्रश्न की फोटो चुनें</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" alt="Question preview">
+
+<button onclick="solve()">✨ Solve Question</button>
+</section>
+
+<section class="card">
+<h2>🧠 Solution</h2>
+<div id="answer">आपका समाधान यहाँ दिखाई देगा।</div>
+</section>
+
+<section class="card">
+<h2>🎬 3D Learning</h2>
+<p>3D Animation और वीडियो समाधान जल्द जोड़े जाएंगे।</p>
+<p class="small">AI इंजन अभी कनेक्ट नहीं हुआ है।</p>
+</section>
+</main>
+
+<script>
+const photo=document.getElementById("photo");
+photo.onchange=function(){
+ const file=this.files[0];
+ if(file){
+ const img=document.getElementById("preview");
+ img.src=URL.createObjectURL(file);
+ img.style.display="block";
+ }
+};
+
+function solve(){
+ const q=document.getElementById("question").value.trim();
+ const s=document.getElementById("subject").value;
+ const l=document.getElementById("language").value;
+
+ if(!q && !photo.files.length){
+ alert("पहले प्रश्न लिखें या फोटो चुनें।");
+ return;
+ }
+
+ document.getElementById("answer").textContent=
+ "विषय: "+s+
+ "\nभाषा: "+l+
+ "\n\nआपका प्रश्न प्राप्त हुआ है।"+
+ "\n\nअभी AI इंजन कनेक्ट करना बाकी है।"+
+ "\nअगले चरण में वास्तविक AI समाधान जोड़ा जाएगा।";
+}
+</script>
+</body>
+</html>
