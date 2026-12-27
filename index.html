@@ -122,3 +122,25 @@ function solve(){
 </script>
 </body>
 </html>
+<script>
+function solveQuestion() {
+  const question = document.querySelector("textarea").value.trim();
+  const output = document.getElementById("answer");
+
+  if (!question) {
+    output.innerText = "कृपया पहले प्रश्न लिखें।";
+    return;
+  }
+
+  output.innerText =
+    "आपका प्रश्न: " + question +
+    "\n\nAI Solver से जोड़ना अभी बाकी है।";
+}
+</script>
+<button onclick="solveQuestion()">Solve</button>
+<div id="answer"></div>
+<button onclick="solveQuestion()">
+  प्रश्न हल करें
+</button>
+<div id="answer"></div>
+
